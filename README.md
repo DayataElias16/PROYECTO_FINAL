@@ -8,8 +8,8 @@ Verificar el cumplimiento básico de EPP antes del ingreso a la obra, detectando
 
 ## Integrantes
 - Elías Ramírez, Dáyata
-- [Nombre del integrante 2]
-- [Nombre del integrante 3]
+- Pacherrez Camacho, Erick
+- García Danilo
 
 Curso de Visión Computacional, Ingeniería Civil, Universidad Tecnológica del Perú.
 
