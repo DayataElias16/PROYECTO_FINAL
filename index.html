@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de ingreso a obra con visión computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6E9EC;--panel:#FFFFFF;--ink:#1F2A33;--muted:#4B5964;--line:#B9C1C8;--yellow:#F2D400;--ok:#256B45;--bad:#B8322A}
+@media (prefers-color-scheme:dark){:root{--bg:#161C21;--panel:#1F272D;--ink:#E7EBEE;--muted:#A5B0B9;--line:#35414A;--ok:#58C285;--bad:#F07A70}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Barlow,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.hero{padding:3rem 0 2.5rem;display:grid;gap:2rem;grid-template-columns:1fr;align-items:center}
+@media (min-width:52rem){.hero{grid-template-columns:1.1fr .9fr}}
+h1{font-size:clamp(2.6rem,7vw,4.4rem)}
+.lead{color:var(--muted);max-width:34rem;margin:1rem 0 0}
+.panel{background:var(--panel);border:2px solid var(--ink);border-top:0}
+.panel::before{content:"";display:block;height:14px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,#1F2A33 14px 28px)}
+.panel h2{font-size:1.5rem;padding:1rem 1.25rem .5rem}
+.fila{display:flex;justify-content:space-between;padding:.6rem 1.25rem;border-top:1px solid var(--line);font-weight:500}
+.si{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.alerta{margin:0;padding:.9rem 1.25rem;background:var(--bad);color:#fff;font-weight:600}
+section{padding:2rem 0;border-top:2px solid var(--ink)}
+h2.t{font-size:2rem;margin-bottom:1rem}
+p{max-width:44rem;margin:0 0 1rem}
+ul.lista{padding-left:1.2rem;margin:0}
+.tabla{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:30rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.15rem}
+.evid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--panel)}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:.4rem}
+.falta{border:2px dashed var(--line);padding:2rem 1rem;color:var(--muted);text-align:center}
+.pendiente{background:var(--yellow);color:#1F2A33;padding:0 .3em;font-weight:600}
+footer{padding:2rem 0 3rem;color:var(--muted);border-top:2px solid var(--ink)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <h1>Control de ingreso a obra con visión computacional</h1>
+    <p class="lead">Un sistema que revisa en tiempo real si una persona lleva casco, chaleco y botas de seguridad antes de entrar a la obra, y avisa de inmediato qué le falta.</p>
+  </div>
+  <aside class="panel" aria-label="Ejemplo de resultado del sistema">
+    <h2>Punto de control</h2>
+    <div class="fila"><span>Casco</span><span class="si">Detectado</span></div>
+    <div class="fila"><span>Chaleco reflectivo</span><span class="si">Detectado</span></div>
+    <div class="fila"><span>Botas de seguridad</span><span class="no">No detectadas</span></div>
+    <p class="alerta">ALERTA: no se detectó Botas de seguridad.</p>
+  </aside>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 class="t">Integrantes</h2>
+    <ul class="lista">
+      <li>Elías Ramírez, Dáyata</li>
+      <li>Pacherrez Camacho, Erick</li>
+      <li>García Sullon, Danilo</li>
+    </ul>
+    <p style="margin-top:1rem">Curso de Visión Computacional, Ingeniería Civil, Universidad Tecnológica del Perú.</p>
+  </section>
+
+  <section>
+    <h2 class="t">Problema abordado</h2>
+    <p>En las obras, el ingreso de personal sin el equipo de protección personal (EPP) completo es una causa frecuente de accidentes. La revisión manual en la puerta depende de que alguien esté atento y se vuelve lenta cuando entra mucha gente a la vez.</p>
+    <p>Este proyecto automatiza esa verificación: una cámara en el acceso detecta los EPP, aplica reglas de seguridad y genera una alerta cuando falta alguno.</p>
+  </section>
+
+  <section>
+    <h2 class="t">Clases detectadas</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Clase</th><th>Equipo</th><th>Gravedad si falta</th></tr></thead>
+        <tbody>
+          <tr><td>Hard_Hat</td><td>Casco</td><td>Crítica: protege la cabeza de caída de objetos</td></tr>
+          <tr><td>Safety_Vest</td><td>Chaleco reflectivo</td><td>Alta: hace visible a la persona ante maquinaria y tránsito</td></tr>
+          <tr><td>Safety_Boots</td><td>Botas de seguridad</td><td>Alta: protege los pies de clavos y aplastamiento</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t">Evidencias visuales</h2>
+    <div class="evid">
+      <figure><img src="captura_autorizado.jpg"alt="Persona con casco, chaleco y botas: ingreso autorizado" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'falta',textContent:'Agrega la imagen '+this.getAttribute('src')}))"><figcaption>EPP completo: ingreso autorizado.</figcaption></figure>
+      <figure><img src="captura_alerta.jpg" alt="Persona sin botas: alerta del sistema" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'falta',textContent:'Agrega la imagen '+this.getAttribute('src')}))"><figcaption>Falta un EPP: el sistema muestra la alerta.</figcaption></figure>
+      <figure><img src="captura_denegado.jpg" alt="Persona sin EPP: ingreso denegado" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'falta',textContent:'Agrega la imagen '+this.getAttribute('src')}))"><figcaption>Sin ningún EPP: ingreso denegado.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t">Resultados obtenidos</h2>
+    <p>Modelo YOLO11 entrenado con un dataset propio de 480 imágenes etiquetadas en Roboflow, con 4 épocas de entrenamiento.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Métrica</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Precisión</td><td>100%</td></tr>
+          <tr><td>Recall</td><td>100%</td></tr>
+          <tr><td>mAP50</td><td>100%</td></tr>
+          <tr><td>mAP50-95</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t">Interpretación técnica</h2>
+    <p>El modelo solo detecta objetos. La decisión la toma una capa de reglas: el ingreso se autoriza únicamente si se detectan las tres clases requeridas, se emite una alerta si falta alguna y se deniega si no hay ninguna. Un faltante de casco siempre impide el ingreso.</p>
+    <p>Para evitar alertas que parpadean, un EPP cuenta como presente si aparece en al menos el 40 % de los últimos 15 fotogramas. Un detector de personas confirma que hay alguien frente a la cámara antes de evaluar.</p>
+    <p>Los resultados se registran con fecha y hora, y una IA generativa los convierte en reportes con observaciones y recomendaciones para el supervisor, en línea con la Norma G.050 de seguridad durante la construcción.</p>
+    <p><strong>Limitaciones.</strong>Completar con los falsos positivos y negativos observados: por ejemplo, botas lejanas, poca luz o personas con parte del cuerpo fuera de cuadro.Si la cámara solo muestra el torso, no se pueden evaluar las botas"</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Repositorio: <a href="https://github.com/USUARIO/NOMBRE-DEL-REPO">github.com/USUARIO/NOMBRE-DEL-REPO</a></div>
+</footer>
+</body>
+</html>
